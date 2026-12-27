@@ -1,0 +1,197 @@
+{
+  "cellPx": 2,
+  "desktop": {
+    "size": [
+      85,
+      76
+    ],
+    "flowerCenters": [
+      [
+        48.9,
+        11.2
+      ],
+      [
+        32.6,
+        15.2
+      ],
+      [
+        20.3,
+        23.5
+      ],
+      [
+        12.7,
+        33.3
+      ],
+      [
+        28.6,
+        37.7
+      ],
+      [
+        39.8,
+        34.2
+      ],
+      [
+        51.7,
+        31.8
+      ],
+      [
+        68.8,
+        25.9
+      ],
+      [
+        58.3,
+        41.7
+      ],
+      [
+        68.2,
+        36.4
+      ]
+    ],
+    "flowerHitRadius": 8
+  },
+  "statusbar": {
+    "size": [
+      44,
+      39
+    ],
+    "scale": 2,
+    "paddedSize": [
+      54,
+      46
+    ],
+    "treeOffset": [
+      5,
+      4
+    ]
+  },
+  "petal": {
+    "idleIntervalSec": 4,
+    "typingIntervalSec": 1,
+    "intervalJitter": 0.2,
+    "fallSec": {
+      "desktop": 3.0,
+      "statusbar": 2.2
+    },
+    "flipEverySec": {
+      "desktop": 0.6,
+      "statusbar": 0.5
+    }
+  },
+  "typing": {
+    "bobEverySec": 4,
+    "bobSec": 0.5,
+    "bobCells": 1,
+    "bobStatusbarPt": 0.5,
+    "stopAfterSec": 1.5
+  },
+  "hover": {
+    "pushFrames": [
+      1,
+      2,
+      2,
+      1
+    ],
+    "frameSec": 0.1,
+    "glowInSec": 0.2,
+    "glowOutSec": 0.3,
+    "statusbarLeanFrames": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      0,
+      -1,
+      0
+    ]
+  },
+  "aiDone": {
+    "lightOrder": [
+      3,
+      2,
+      1,
+      0,
+      4,
+      5,
+      6,
+      7,
+      9,
+      8
+    ],
+    "onFrames": 11,
+    "offFrames": 11,
+    "holdSec": 3.1,
+    "petals": 5,
+    "onFrameSec": 0.2,
+    "offFrameSec": 0.1
+  },
+  "sheets": {
+    "desktop/light_on.png": {
+      "cols": 7,
+      "cell": [
+        85,
+        76
+      ]
+    },
+    "desktop/light_off.png": {
+      "cols": 6,
+      "cell": [
+        85,
+        76
+      ]
+    },
+    "desktop/hover_push.png": {
+      "cols": 4,
+      "cell": [
+        91,
+        82
+      ],
+      "pad": 3,
+      "rows": "flower 0-9",
+      "colsDx": [
+        -2,
+        -1,
+        1,
+        2
+      ]
+    },
+    "desktop/hover_glow.png": {
+      "pad": 3
+    },
+    "statusbar/light_on@2x.png": {
+      "cols": 7,
+      "cell": [
+        44,
+        39
+      ]
+    },
+    "statusbar/light_off@2x.png": {
+      "cols": 6,
+      "cell": [
+        44,
+        39
+      ]
+    },
+    "statusbar/bob@2x.png": {
+      "cols": 2,
+      "cell": [
+        54,
+        46
+      ]
+    },
+    "statusbar/hover@2x.png": {
+      "cols": 5,
+      "cell": [
+        54,
+        46
+      ],
+      "colsDx": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}
