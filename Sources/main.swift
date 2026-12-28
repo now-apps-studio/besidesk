@@ -13,8 +13,8 @@ let defaultCellSize: CGFloat = 1
 /// true: the tree is only in the menu bar. Changed from the menu.
 let desktopHiddenKey = "desktopTreeHidden"
 
-/// Apps in which AI work has just finished. The done signal carries no content, so the sender adds the app here first:
-///   defaults write local.besidesk doneApps -array-add "${__CFBundleIdentifier:-unknown}"; notifyutil -p app.leaflife.desk.done
+/// Where AI work has just finished. The done signal carries no content, so the sender adds the app (and the Claude app's session) here first:
+///   defaults write local.besidesk doneApps -array-add "${__CFBundleIdentifier:-unknown} ${CLAUDE_CODE_HOST_SESSION_ID:-}"; notifyutil -p app.leaflife.desk.done
 let doneAppsKey = "doneApps"
 
 /// When the sender did not say which app, the light goes out after this many seconds of the user being back.
@@ -33,6 +33,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private var lastBob = Date.distantPast
     /// apps with finished work the user has not looked at yet
     private var unseenApps: Set<String> = []
+    /// the last place where work finished, seen or not
+    private var lastDone: JumpTarget?
     /// work finished in an app we do not know; ends by time, counted from when the user is there
     private var unknownUnseen = false
     private var unknownTimer: Timer?
@@ -45,11 +47,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             character = try Character(folder: resources.appendingPathComponent("characters/cherry"))
             if !desktopHidden { desktop = try DesktopTree(character, cellSize: cellSize) }
             let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "App"
+            let jump = NSMenuItem(title: text("끝난 작업으로 가기", "Go to Finished Task"), action: #selector(jumpToLastDone), keyEquivalent: "")
             let show = NSMenuItem(title: text("바탕화면에 나무 보이기", "Show Tree on Desktop"), action: #selector(toggleDesktop), keyEquivalent: "")
             let notify = NSMenuItem(title: text("AI 작업이 끝나면 알림 받기", "Notify When an AI Task Is Done"), action: #selector(toggleNotice), keyEquivalent: "")
             let connect = NSMenuItem(title: text("Claude Code에 연결", "Connect Claude Code"), action: #selector(toggleHook), keyEquivalent: "")
             let login = NSMenuItem(title: text("로그인할 때 자동 실행", "Start at Login"), action: #selector(toggleLoginItem), keyEquivalent: "")
-            let items = [connect, show, notify, login]
+            let items = [jump, .separator(), connect, show, notify, login]
             items.forEach { $0.target = self }
             statusBar = try StatusBarTree(character, appName: name, menuItems: items)
         } catch {
@@ -82,6 +85,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     private func setUpReactions() {
+        notice.onClick = { [weak self] in self?.jumpToLastDone() }
         typing = TypingWatcher(stopAfter: character.motion.typing.stopAfterSec)
         typing.onChange = { [weak self] in self?.scheduleNextPetal() }
         typing.onKeys = { [weak self] in
@@ -146,8 +150,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private func takeDoneApps() {
         let left = UserDefaults.standard.stringArray(forKey: doneAppsKey) ?? []
         UserDefaults.standard.removeObject(forKey: doneAppsKey)
-        let named = left.filter { $0.contains(".") }
-        unseenApps.formUnion(named)
+        let named = left.compactMap(JumpTarget.init)
+        unseenApps.formUnion(named.map(\.app))
+        lastDone = named.last ?? lastDone
         if left.isEmpty || named.count < left.count {
             forgetUnknown() // one more is done: the time starts again
             unknownUnseen = true
@@ -169,6 +174,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         UserDefaults.standard.set(!desktopHidden, forKey: desktopHiddenKey) // the observer above does the rest
     }
 
+    @objc private func jumpToLastDone() { lastDone?.open() }
+
     @objc private func toggleNotice() { notice.toggle() }
 
     @objc private func toggleHook() {
@@ -179,6 +186,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         switch item.action {
+        case #selector(jumpToLastDone): return lastDone != nil
         case #selector(toggleDesktop): item.state = desktopHidden ? .off : .on
         case #selector(toggleHook): item.state = hook.isConnected ? .on : .off
         case #selector(toggleNotice): item.state = notice.isOn ? .on : .off

@@ -5,6 +5,8 @@ import UserNotifications
 final class DoneNotice: NSObject, UNUserNotificationCenterDelegate {
     private static let onKey = "doneNoticeOn"
     private let center = UNUserNotificationCenter.current()
+    /// the notification was clicked
+    var onClick: (() -> Void)?
 
     var isOn: Bool { UserDefaults.standard.bool(forKey: Self.onKey) }
 
@@ -45,5 +47,11 @@ final class DoneNotice: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler show: @escaping (UNNotificationPresentationOptions) -> Void) {
         show([.banner, .list])
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler finish: @escaping () -> Void) {
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier { DispatchQueue.main.async { self.onClick?() } }
+        finish()
     }
 }

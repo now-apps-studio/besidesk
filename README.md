@@ -6,6 +6,8 @@ A quiet pixel cherry tree for your Mac that lights up when Claude Code is done.
 
 It sits on your desktop and in your menu bar. Most of the time it just drops a petal now and then. When Claude Code finishes a task, its flowers light up in gold, and the menu bar tree stays lit until you go back to the app where the task finished.
 
+Choose "Go to Finished Task" in the menu, or click the notification, to go there. In the Claude app it opens the session itself; for other apps, such as a terminal, it brings the app to the front.
+
 **[Download the latest version](https://github.com/now-apps-studio/besidesk/releases/latest)** (free, macOS 13 or later, Apple silicon and Intel). It is also on [itch.io](https://now-apps-studio.itch.io/besidesk).
 
 ## Install
@@ -26,11 +28,13 @@ To remove it, turn off "Connect Claude Code" and "Start at Login" in the menu, q
 | Pointer | Its position, so that flowers can react. | [Triggers.swift](Sources/Triggers.swift) |
 | Network | Nothing. There is no account and no server. | |
 
-This is the hook it adds. It tells the app which app the task finished in, and nothing about the task:
+This is the hook it adds. It tells Besidesk which app the task finished in and, in the Claude app, the session's ID, so that it can take you there. It passes on nothing else about the task:
 
 ```sh
-defaults write local.besidesk doneApps -array-add "${__CFBundleIdentifier:-unknown}"; notifyutil -p app.leaflife.desk.done
+defaults write local.besidesk doneApps -array-add "${__CFBundleIdentifier:-unknown} ${CLAUDE_CODE_HOST_SESSION_ID:-}"; notifyutil -p app.leaflife.desk.done
 ```
+
+If you connected with version 0.1, turn "Connect Claude Code" off and on once in the menu. The old hook keeps working, but it only leads to the app, not to the session.
 
 Other tools that can run a command when they finish should be able to use the same line, but only Claude Code has been tried.
 
@@ -54,6 +58,7 @@ Use `defaults delete local.besidesk <name>` to go back.
 
 ## Good to know
 
+- Opening a session uses a link of the Claude app. If a later version of that app changes it, you may only get as far as the app. Archived sessions do not open.
 - Tested on one Apple silicon Mac with macOS 26. The Intel version has not been tried on a real Intel Mac.
 - The art was made with AI, and the code was written with Claude Code.
 - Not affiliated with Anthropic.

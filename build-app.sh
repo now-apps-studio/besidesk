@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 # the only place to change the name (a new ID also starts with fresh settings)
 NAME="Besidesk"
 ID="local.besidesk"
-VERSION="0.1"
+VERSION="0.2"
 
 OUT="build/$NAME.app"
 rm -rf "$OUT" build/arm64 build/x86_64

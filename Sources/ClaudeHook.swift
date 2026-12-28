@@ -9,11 +9,15 @@ struct ClaudeHook {
 
     let file: URL
     let command: String
+    /// what version 0.1 put in: it still works, without the session, and can be taken out
+    private let oldCommand: String
 
     init(file: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude/settings.json"),
          appID: String = Bundle.main.bundleIdentifier ?? "local.besidesk") {
         self.file = file.resolvingSymlinksInPath() // some people keep it elsewhere and link to it
-        command = "defaults write \(appID) doneApps -array-add \"${__CFBundleIdentifier:-unknown}\"; notifyutil -p \(Self.signal)"
+        let command = { (entry: String) in "defaults write \(appID) doneApps -array-add \"\(entry)\"; notifyutil -p \(Self.signal)" }
+        self.command = command("${__CFBundleIdentifier:-unknown} ${CLAUDE_CODE_HOST_SESSION_ID:-}")
+        oldCommand = command("${__CFBundleIdentifier:-unknown}")
     }
 
     var isInstalled: Bool { FileManager.default.fileExists(atPath: file.deletingLastPathComponent().path) }
@@ -58,7 +62,7 @@ struct ClaudeHook {
         let (data, root) = try read()
         let groups = stopGroups(root)
         let json = JSONSource(data)
-        guard let index = groups.firstIndex(where: { commands($0) == [command] && ($0["hooks"] as? [Any])?.count == 1 }),
+        guard let index = groups.firstIndex(where: { [[command], [oldCommand]].contains(commands($0)) && ($0["hooks"] as? [Any])?.count == 1 }),
               let hooksAt = json.member("hooks", of: json.start), let stopAt = json.member("Stop", of: hooksAt) else { throw Failure.changedByHand }
         var expected = root
         var hooks = root["hooks"] as? [String: Any] ?? [:]
