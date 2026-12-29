@@ -2,13 +2,25 @@
 
 A quiet pixel cherry tree for your Mac that lights up when Claude Code is done.
 
-![The tree in the menu bar lights up, then goes out](docs/menu-bar.gif)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/tree-dark.gif">
+    <img src="docs/tree-light.gif" width="360" alt="A pixel cherry tree in a pot. Its flowers light up in gold one by one, then go out.">
+  </picture>
+  <br>
+  <sub>Shown larger than it is on your desktop.</sub>
+</p>
+
+<p align="center">
+  <b><a href="https://github.com/now-apps-studio/besidesk/releases/latest">Download the latest version</a></b><br>
+  Free, macOS 13 or later, Apple silicon and Intel. Also on <a href="https://now-apps-studio.itch.io/besidesk">itch.io</a>.
+</p>
 
 It sits on your desktop and in your menu bar. Most of the time it just drops a petal now and then. When Claude Code finishes a task, its flowers light up in gold, and the menu bar tree stays lit until you go back to the app where the task finished.
 
 Choose "Go to Finished Task" in the menu, or click the notification, to go there. In the Claude app it opens the session itself; for other apps, such as a terminal, it brings the app to the front.
 
-**[Download the latest version](https://github.com/now-apps-studio/besidesk/releases/latest)** (free, macOS 13 or later, Apple silicon and Intel). It is also on [itch.io](https://now-apps-studio.itch.io/besidesk).
+![The tree in the menu bar lights up, then goes out](docs/menu-bar.gif)
 
 ## Install
 
