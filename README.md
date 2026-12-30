@@ -22,6 +22,20 @@ Choose "Go to Finished Task" in the menu, or click the notification, to go there
 
 ![The tree in the menu bar lights up, then goes out](docs/menu-bar.gif)
 
+## Menu
+
+Click the tree in the menu bar.
+
+| Item | What it does |
+| --- | --- |
+| Go to Finished Task | Takes you to the task that finished last. |
+| Connect Claude Code | Lights the tree when Claude Code finishes a task. |
+| Show Tree on Desktop | Turn it off to keep only the tree in the menu bar. |
+| Notify When an AI Task Is Done | Also shows a Mac notification. Off at first. |
+| Start at Login | Opens Besidesk when you log in. |
+
+You can drag the desktop tree anywhere. Petals fall a little faster while you type, and the flowers react to your pointer.
+
 ## Install
 
 1. Unzip and move Besidesk to your Applications folder.
