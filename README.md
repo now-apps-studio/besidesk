@@ -26,6 +26,8 @@ Choose "Go to Finished Task" in the menu, or click the notification, to go there
 
 Click the tree in the menu bar.
 
+<img src="docs/menu.png" width="354" alt="The Besidesk menu">
+
 | Item | What it does |
 | --- | --- |
 | Go to Finished Task | Takes you to the task that finished last. |
